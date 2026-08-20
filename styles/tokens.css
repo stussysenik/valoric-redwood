@@ -1,0 +1,189 @@
+/* Valoric Design System — ported from ds/tokens.json + ds/valoric.css */
+:root {
+  /* Palettes */
+  --amber-10: #FFF8E6;
+  --amber-20: #FFEFC4;
+  --amber-40: #FFD666;
+  --amber-60: #E8A200;
+  --amber-70: #7A5600;
+
+  --blue-10: #EDF5FF;
+  --blue-20: #DCEBFF;
+  --blue-40: #7FC0FF;
+  --blue-60: #0D82F5;
+  --blue-70: #0A66C2;
+  --blue-80: #084C91;
+
+  --green-10: #EAF8F0;
+  --green-20: #D6F1E1;
+  --green-60: #14AE5C;
+  --green-70: #0E7A41;
+
+  --red-10: #FDECEB;
+  --red-40: #F4A9A4;
+  --red-60: #E5484D;
+  --red-70: #A82A2E;
+
+  --paper-0: #FFFFFF;
+  --paper-10: #FCFCFC;
+  --paper-20: #F5F5F5;
+  --paper-30: #EBEBEB;
+  --paper-40: #E0E0E0;
+  --paper-50: #CFCFCF;
+
+  --ink-100: #141414;
+  --ink-30: #BDBDBD;
+  --ink-50: #8C8C8C;
+  --ink-70: #575757;
+
+  /* Semantic */
+  --surface-desk: var(--paper-20);
+  --surface-raised: var(--paper-0);
+  --surface-sunken: var(--paper-10);
+  --hairline: var(--paper-40);
+  --text-primary: var(--ink-100);
+  --text-secondary: var(--ink-70);
+  --text-muted: var(--ink-50);
+  --accent: var(--blue-60);
+  --accent-hover: var(--blue-70);
+  --focus: var(--blue-40);
+  --alive: var(--green-60);
+  --alive-soft: var(--green-10);
+  --refusal: var(--red-60);
+  --refusal-soft: var(--red-10);
+  --golem: var(--amber-60);
+  --golem-soft: var(--amber-10);
+  --grammar: var(--blue-60);
+  --grammar-soft: var(--blue-10);
+
+  /* Spacing */
+  --sp-micro: 2px;
+  --sp-inline: 4px;
+  --sp-unit: 8px;
+  --sp-within-group: 8px;
+  --sp-between-groups: 16px;
+  --sp-group-pad: 12px;
+  --sp-between-sections: 32px;
+  --sp-page: 64px;
+
+  /* Radius */
+  --r-s: 2px;
+  --r-m: 4px;
+  --r-l: 6px;
+  --r-full: 999px;
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgba(0,0,0,0.06);
+  --elev-2: 0 2px 6px rgba(0,0,0,0.08);
+  --elev-3: 0 8px 24px rgba(0,0,0,0.12);
+  --focus-ring: 0 0 0 1px #FFFFFF, 0 0 0 3px var(--focus);
+
+  /* Motion */
+  --m-fast: 80ms;
+  --m-base: 150ms;
+  --m-slow: 240ms;
+  --m-ease: cubic-bezier(0.3,0.7,0.4,1);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* Workbench */
+  --wb-rail: 56px;
+  --wb-side-dock: 240px;
+  --wb-toolbar: 40px;
+  --wb-status: 24px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper-0: #1A1A1A;
+    --paper-10: #141414;
+    --paper-20: #222222;
+    --paper-30: #2A2A2A;
+    --paper-40: #333333;
+    --paper-50: #444444;
+
+    --ink-100: #F5F5F5;
+    --ink-30: #575757;
+    --ink-50: #8C8C8C;
+    --ink-70: #BDBDBD;
+
+    --surface-desk: var(--paper-10);
+    --surface-raised: var(--paper-0);
+    --surface-sunken: var(--paper-20);
+    --hairline: var(--paper-40);
+
+    --elev-1: 0 1px 2px rgba(0,0,0,0.3);
+    --elev-2: 0 2px 6px rgba(0,0,0,0.4);
+    --elev-3: 0 8px 24px rgba(0,0,0,0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--surface-desk);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -1px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
